@@ -18,14 +18,14 @@ All SwagFarming permission nodes, verbatim from `plugin.yml`.
 
 ## Default Values
 
-* `true` — every player has this by default; revoke it from groups that shouldn't have access.
-* `op` — only server operators have this by default.
+* `true`: every player has this by default; revoke it from groups that shouldn't have access.
+* `op`: only server operators have this by default.
 
 ## Notes
 
-* There is no dedicated permission node for `/farm leaderboard`, `/farm achievements`, or `/farm prestige` — all three are gated only by the base `swagfarming.use` permission, plus their own feature-enabled config flag (`leaderboards.enabled` / `achievements.enabled` / `prestige.enabled`).
+* There is no dedicated permission node for `/farm leaderboard`, `/farm achievements`, or `/farm prestige`. All three are gated only by the base `swagfarming.use` permission, plus their own feature-enabled config flag (`leaderboards.enabled` / `achievements.enabled` / `prestige.enabled`).
 * `/farm stats` requires no permission beyond `swagfarming.use`.
-* `swagfarming.bypass.restrictions` only bypasses the *level gate* and *farmland-type* check on planting — it doesn't bypass WorldGuard region protection.
+* `swagfarming.bypass.restrictions` only bypasses the *level gate* and *farmland-type* check on planting; it doesn't bypass WorldGuard region protection.
 
 ## Configuring via a Permission Plugin
 

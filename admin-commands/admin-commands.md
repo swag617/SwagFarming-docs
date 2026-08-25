@@ -2,7 +2,7 @@
 
 All admin commands are under `/farmadmin` (alias `/fa`) and require `swagfarming.admin` (default: op).
 
-> Every target `<player>` argument below **must be an online player** — these commands look players up by name via `Bukkit.getPlayer()`, which returns nothing for offline players.
+> Every target `<player>` argument below **must be an online player**: these commands look players up by name via `Bukkit.getPlayer()`, which returns nothing for offline players.
 
 ## Command Reference
 
@@ -35,7 +35,7 @@ All admin commands are under `/farmadmin` (alias `/fa`) and require `swagfarming
 /farmadmin reload
 ```
 
-Reloads `config.yml`, `crops.yml`, fertilizer definitions, and `achievements.yml`, and refreshes leaderboard caches — no server restart needed for these. New crops or fertilizers added to their YAML files will be picked up immediately.
+Reloads `config.yml`, `crops.yml`, fertilizer definitions, and `achievements.yml`, and refreshes leaderboard caches; no server restart is needed for these. New crops or fertilizers added to their YAML files will be picked up immediately.
 
 ## Not Currently Available
 

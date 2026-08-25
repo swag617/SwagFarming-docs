@@ -2,7 +2,7 @@
 
 ## Watering
 
-Watering is a genuinely mechanical system — it applies a real growth-speed multiplier, not just a cosmetic status.
+Watering is a genuinely mechanical system: it applies a real growth-speed multiplier, not just a cosmetic status.
 
 **Watering cans** are detected by custom model data (falling back to a material + display-name match) against three configured tiers:
 
@@ -12,7 +12,7 @@ Watering is a genuinely mechanical system — it applies a real growth-speed mul
 | Advanced | 1 block | 1200s (20 min) | 3s |
 | Elite | 2 blocks | 1800s (30 min) | 1s |
 
-Right-clicking a crop with a watering can (respecting its cooldown) marks every `PlantedCrop` in range as watered until a timestamp (`wateredUntil`). While watered, the crop's growth speed is multiplied by its own `growth_modifiers.watered` value from `crops.yml` — this is usually a bonus (e.g. ×1.15 for Golden Wheat), but it's crop-specific and can even be a penalty for some crops (Fire Corn's `watered` modifier is 0.8).
+Right-clicking a crop with a watering can (respecting its cooldown) marks every `PlantedCrop` in range as watered until a timestamp (`wateredUntil`). While watered, the crop's growth speed is multiplied by its own `growth_modifiers.watered` value from `crops.yml`. This is usually a bonus (e.g. ×1.15 for Golden Wheat), but it's crop-specific and can even be a penalty for some crops (Fire Corn's `watered` modifier is 0.8).
 
 The **Water Conservation** skill extends how long a watering lasts. Watering also grants a small amount of XP (`farming.xp_sources.water_crop`, default 1) and counts toward your stats and relevant achievements.
 
@@ -31,16 +31,16 @@ Six fertilizer types ship by default, each a distinct item (material + custom mo
 
 Right-clicking a fertilizer onto a planted crop applies its effect one of two ways:
 
-* **Instant** (Miracle Grow) — immediately advances the crop by its configured number of stages.
-* **Timed** (everything else) — stores the effect (`growth_speed`, `quality_bonus`, `drop_multiplier`) on the crop, expiring after the fertilizer's duration.
+* **Instant** (Miracle Grow): immediately advances the crop by its configured number of stages.
+* **Timed** (everything else): stores the effect (`growth_speed`, `quality_bonus`, `drop_multiplier`) on the crop, expiring after the fertilizer's duration.
 
-By default (`fertilizers.stackable_effects: false`), fertilizers **do not stack** — applying a second fertilizer to an already-fertilized crop is rejected until the first one expires, unless an admin flips `stackable_effects: true` in `config.yml`.
+By default (`fertilizers.stackable_effects: false`), fertilizers **do not stack**: applying a second fertilizer to an already-fertilized crop is rejected until the first one expires, unless an admin flips `stackable_effects: true` in `config.yml`.
 
 Fertilizing grants a small amount of XP (`farming.xp_sources.fertilize_crop`, default 2).
 
 ### Fertilizer Identification & ItemsAdder
 
-Unlike watering cans, fertilizer identification genuinely checks **ItemsAdder** first: if ItemsAdder is installed and a fertilizer's `item:` field (an ItemsAdder namespaced ID) is set, that ID is matched directly — more stable than material/custom-model-data matching if an admin later re-textures the item. Fertilizer entries without an ItemsAdder id, or servers without ItemsAdder installed, fall back to the material + custom-model-data/display-name matching described above. This ItemsAdder path does **not** extend to watering cans or sprinklers — those remain material/CMD-only. See [Configuration](../getting-started/configuration.md#itemsadder--oraxen).
+Unlike watering cans, fertilizer identification genuinely checks **ItemsAdder** first: if ItemsAdder is installed and a fertilizer's `item:` field (an ItemsAdder namespaced ID) is set, that ID is matched directly, which is more stable than material/custom-model-data matching if an admin later re-textures the item. Fertilizer entries without an ItemsAdder id, or servers without ItemsAdder installed, fall back to the material + custom-model-data/display-name matching described above. This ItemsAdder path does **not** extend to watering cans or sprinklers. Those remain material/CMD-only. See [Configuration](../getting-started/configuration.md#itemsadder--oraxen).
 
 ## Related Pages
 

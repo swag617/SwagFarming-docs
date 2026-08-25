@@ -14,7 +14,7 @@ Leaderboard data refreshes on an interval (`leaderboards.update_interval`, defau
 
 ## Known Limitation: Rank Beyond Top 10
 
-The GUI can show your own rank alongside the top 10, but that lookup only searches within the cached top-10 list — if you're ranked 11th or lower, your rank currently won't display (rather than showing your true position).
+The GUI can show your own rank alongside the top 10, but that lookup only searches within the cached top-10 list: if you're ranked 11th or lower, your rank currently won't display (rather than showing your true position).
 
 ## Related Pages
 

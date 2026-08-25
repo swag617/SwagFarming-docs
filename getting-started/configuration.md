@@ -1,6 +1,6 @@
 # ⚙️ Configuration
 
-`config.yml` is the main configuration file, generated in `plugins/SwagFarming/`. Run `/farmadmin reload` after editing it — most sections reload live; a couple of things need a restart (noted below).
+`config.yml` is the main configuration file, generated in `plugins/SwagFarming/`. Run `/farmadmin reload` after editing it: most sections reload live; a couple of things need a restart (noted below).
 
 > Every key below is transcribed directly from the shipped `config.yml`. Where a key exists but nothing in the plugin actually reads it, that's called out explicitly rather than left implied.
 
@@ -19,9 +19,9 @@ database:
   backup_interval: 86400
 ```
 
-* `database.type` — always SQLite in practice; there is no other storage backend implemented, so this key is effectively decorative.
-* `database.auto_backup` / `backup_interval` — not currently acted on anywhere; there is no automatic backup job. Back up `swagfarming.db` manually.
-* `plugin.debug_mode` — toggled by `/farmadmin debug`, but nothing in the plugin currently reads this flag to change log verbosity.
+* `database.type`: always SQLite in practice; there is no other storage backend implemented, so this key is effectively decorative.
+* `database.auto_backup` / `backup_interval`: not currently acted on anywhere; there is no automatic backup job. Back up `swagfarming.db` manually.
+* `plugin.debug_mode`: toggled by `/farmadmin debug`, but nothing in the plugin currently reads this flag to change log verbosity.
 
 ## Economy
 
@@ -33,7 +33,7 @@ economy:
 
 If Vault (and an economy plugin) isn't installed, purchases are treated as free and crop sales won't pay out. See [Shop](../core-features/shop.md).
 
-## Farming — Growth, Quality, Progression
+## Farming: Growth, Quality, Progression
 
 ```yaml
 farming:
@@ -72,10 +72,10 @@ farming:
     prevent_mob_griefing: true
 ```
 
-* `growth.check_interval` — seconds between growth recalculation passes over all loaded crops.
-* `quality.default_distribution` — fallback quality weights; each crop's `crops.yml` entry can override this per-drop.
-* `progression.jobs_mode` — `standalone` (SwagFarming's own leveling, default), `swagjobs` (forward XP to SwagJobs' FARMER job), or the undocumented `fleajobs` (forward to FleaJobs). Total XP is still tracked internally for stats regardless of mode.
-* `environment.temperature_check` — the flag exists but there is no temperature system implemented; leave it `false`.
+* `growth.check_interval`: seconds between growth recalculation passes over all loaded crops.
+* `quality.default_distribution`: fallback quality weights; each crop's `crops.yml` entry can override this per-drop.
+* `progression.jobs_mode`: `standalone` (SwagFarming's own leveling, default), `swagjobs` (forward XP to SwagJobs' FARMER job), or the undocumented `fleajobs` (forward to FleaJobs). Total XP is still tracked internally for stats regardless of mode.
+* `environment.temperature_check`: the flag exists but there is no temperature system implemented; leave it `false`.
 
 ## XP Sources
 
@@ -140,7 +140,7 @@ watering:
       cooldown: 1
 ```
 
-Watering cans are identified by material + custom model data (falling back to a display-name match). The `id` field is a label for external item plugins/resource packs — it isn't resolved through ItemsAdder/Oraxen at runtime. See [Watering & Fertilizer](../core-features/watering-and-fertilizer.md).
+Watering cans are identified by material + custom model data (falling back to a display-name match). The `id` field is a label for external item plugins/resource packs; it isn't resolved through ItemsAdder/Oraxen at runtime. See [Watering & Fertilizer](../core-features/watering-and-fertilizer.md).
 
 ## Fertilizers
 
@@ -151,7 +151,7 @@ fertilizers:
   max_stacked_effects: 3
 ```
 
-Six fertilizer types ship by default (`speed_fertilizer_1`, `speed_fertilizer_2`, `quality_fertilizer`, `yield_fertilizer`, `miracle_grow`, `mega_fertilizer`) — full details on the [Watering & Fertilizer](../core-features/watering-and-fertilizer.md) page. By default fertilizer effects do not stack; re-applying to an already-fertilized crop is rejected unless `stackable_effects: true`.
+Six fertilizer types ship by default (`speed_fertilizer_1`, `speed_fertilizer_2`, `quality_fertilizer`, `yield_fertilizer`, `miracle_grow`, `mega_fertilizer`). Full details on the [Watering & Fertilizer](../core-features/watering-and-fertilizer.md) page. By default fertilizer effects do not stack; re-applying to an already-fertilized crop is rejected unless `stackable_effects: true`.
 
 ## Sprinklers
 
@@ -177,7 +177,7 @@ greenhouses:
     tier3_large:  { size: {width: 15, depth: 15, height: 9}, build_cost: 75000.0, unlock_level: 50, max_crops: 150, growth_multiplier: 1.50, quality_bonus: 0.10 }
 ```
 
-(Simplified for readability — see the full `effects` block per tier in your `config.yml`, including `ignore_biome`, `ignore_season`, and `ignore_weather` flags. **Note:** `ignore_season` and `ignore_weather` are genuinely consulted by [Weather & Seasons](../core-features/weather-and-seasons.md); `ignore_biome` is configured but still **not** consulted by the growth calculation — greenhouses boost growth speed and tier-3 quality and suppress weather/season penalties, but do not currently bypass the wrong-biome growth penalty in practice. See [Greenhouses](../core-features/greenhouses.md).)
+(Simplified for readability: see the full `effects` block per tier in your `config.yml`, including `ignore_biome`, `ignore_season`, and `ignore_weather` flags. **Note:** `ignore_season` and `ignore_weather` are genuinely consulted by [Weather & Seasons](../core-features/weather-and-seasons.md); `ignore_biome` is configured but still **not** consulted by the growth calculation. Greenhouses boost growth speed and tier-3 quality and suppress weather/season penalties, but do not currently bypass the wrong-biome growth penalty in practice. See [Greenhouses](../core-features/greenhouses.md).)
 
 ## Farming Minions
 
@@ -192,7 +192,7 @@ minions:
     tier3_master:   { harvest_radius: 7, harvest_interval: 60,  storage_slots: 54, max_per_player: 10, purchase_cost: 250000.0, unlock_level: 60 }
 ```
 
-Each tier also has `auto_fertilize`/`auto_water`/`fertilizer_chance` keys in the shipped config — these are **not currently implemented**; minions never fertilize or water crops regardless of these settings. See [Farming Minions](../core-features/farming-minions.md).
+Each tier also has `auto_fertilize`/`auto_water`/`fertilizer_chance` keys in the shipped config: these are **not currently implemented**; minions never fertilize or water crops regardless of these settings. See [Farming Minions](../core-features/farming-minions.md).
 
 ## Shop
 
@@ -220,7 +220,7 @@ shop:
     executableitems_ids: []
 ```
 
-`shop.autosell.executableitems_ids` is a list of **ExecutableItems** item IDs (built via EI's in-game item builder, e.g. a hoe with an "Auto-Harvester" ability). Any tool built from a listed EI item automatically routes its harvests through `AutoSellManager` instead of adding them to your inventory — no PDC tags or EI premium features required. Empty by default; nothing auto-sells until an admin opts an item in. There's also a native `autosell_enabled` PDC item flag that does the same thing, but nothing in the plugin currently grants it onto any tool — see [Shop](../core-features/shop.md#auto-sell).
+`shop.autosell.executableitems_ids` is a list of **ExecutableItems** item IDs (built via EI's in-game item builder, e.g. a hoe with an "Auto-Harvester" ability). Any tool built from a listed EI item automatically routes its harvests through `AutoSellManager` instead of adding them to your inventory: no PDC tags or EI premium features required. Empty by default; nothing auto-sells until an admin opts an item in. There's also a native `autosell_enabled` PDC item flag that does the same thing, but nothing in the plugin currently grants it onto any tool. See [Shop](../core-features/shop.md#auto-sell).
 
 ## Weather & Seasons
 
@@ -254,7 +254,7 @@ leaderboards:
 
 ## Skills
 
-Six skills, each with per-level `skill_points` + `money` cost and a per-level effect value. Full defaults and effect explanations are on the [Leveling & Skills](../progression/leveling-and-skills.md) page — the structure in `config.yml` looks like:
+Six skills, each with per-level `skill_points` + `money` cost and a per-level effect value. Full defaults and effect explanations are on the [Leveling & Skills](../progression/leveling-and-skills.md) page. The structure in `config.yml` looks like:
 
 ```yaml
 skills:
@@ -283,7 +283,7 @@ prestige:
   max_prestige: 10
 ```
 
-Once a player has maxed every farming skill and reached 100% crop codex completion, `/farm prestige` lets them prestige for a small permanent bonus — `+2%` growth speed and sell price per level (`CalculationUtil#getPrestigeMultiplier`), plus `+0.02` additive quality boost per level, up to `max_prestige` (default 10) levels. See [Leveling & Skills](../progression/leveling-and-skills.md#prestige).
+Once a player has maxed every farming skill and reached 100% crop codex completion, `/farm prestige` lets them prestige for a small permanent bonus: `+2%` growth speed and sell price per level (`CalculationUtil#getPrestigeMultiplier`), plus `+0.02` additive quality boost per level, up to `max_prestige` (default 10) levels. See [Leveling & Skills](../progression/leveling-and-skills.md#prestige).
 
 ## Discord
 
@@ -293,7 +293,7 @@ discord:
   webhook-name: "farming"
 ```
 
-When a player prestiges, SwagFarming publishes a `discordutils:notify` event over SwagAPI's event bus with this webhook name. This only does anything if the separate **DiscordUtils** plugin is installed with a matching `webhooks.<webhook-name>` entry in *its own* `config.yml` — SwagFarming has no compile-time or reflection dependency on DiscordUtils itself, so nothing breaks if it's absent.
+When a player prestiges, SwagFarming publishes a `discordutils:notify` event over SwagAPI's event bus with this webhook name. This only does anything if the separate **DiscordUtils** plugin is installed with a matching `webhooks.<webhook-name>` entry in *its own* `config.yml`; SwagFarming has no compile-time or reflection dependency on DiscordUtils itself, so nothing breaks if it's absent.
 
 ## Inspector Tool
 
@@ -316,22 +316,22 @@ mythic:
   enabled: true
 ```
 
-This flag is not actually read anywhere — MythicMobs integration is enabled purely by whether the MythicMobs plugin is present on the server, regardless of this setting. To use Mythic items, add `mythic_seed_item` (on a crop) and/or `mythic_item` (on a drop entry) in `crops.yml`.
+This flag is not actually read anywhere: MythicMobs integration is enabled purely by whether the MythicMobs plugin is present on the server, regardless of this setting. To use Mythic items, add `mythic_seed_item` (on a crop) and/or `mythic_item` (on a drop entry) in `crops.yml`.
 
 ## ItemsAdder & Oraxen
 
 `config.yml` and `crops.yml` reference ItemsAdder/Oraxen item IDs extensively (e.g. `item: "itemsadder:speed_fertilizer_1"`). Current state, item type by item type:
 
-* **Fertilizers** — `FertilizerManager` genuinely resolves fertilizer items through ItemsAdder's namespaced ID (the `item:` field under `fertilizers.types.<id>`) when ItemsAdder is installed and that field is set, falling back to material + custom-model-data matching only for entries without an ItemsAdder id, or on servers without ItemsAdder.
-* **Watering cans & sprinklers** — still identified purely by material + custom model data (with a display-name fallback); the `id` field under `watering.watering_can_tiers` is a label only, not a live lookup.
-* **Seeds & harvest drops** — always vanilla `Material` + custom model data; not resolved through ItemsAdder.
-* **Oraxen** — the integration class exists and would technically function, but it's **never invoked anywhere** in the plugin's managers or listeners, for any item type.
+* **Fertilizers**: `FertilizerManager` genuinely resolves fertilizer items through ItemsAdder's namespaced ID (the `item:` field under `fertilizers.types.<id>`) when ItemsAdder is installed and that field is set, falling back to material + custom-model-data matching only for entries without an ItemsAdder id, or on servers without ItemsAdder.
+* **Watering cans & sprinklers**: still identified purely by material + custom model data (with a display-name fallback); the `id` field under `watering.watering_can_tiers` is a label only, not a live lookup.
+* **Seeds & harvest drops**: always vanilla `Material` + custom model data; not resolved through ItemsAdder.
+* **Oraxen**: the integration class exists and would technically function, but it's **never invoked anywhere** in the plugin's managers or listeners, for any item type.
 
 If you want custom textures for anything other than fertilizers today, map them via resource-pack custom model data rather than relying on ItemsAdder/Oraxen namespaced IDs.
 
 ## What Requires a Restart
 
-Everything above is picked up by `/farmadmin reload` **except**: enabling/disabling MythicMobs, Vault, PlaceholderAPI, WorldGuard, ItemsAdder, or Oraxen support — those integrations are only detected during plugin startup (`onEnable`).
+Everything above is picked up by `/farmadmin reload` **except**: enabling/disabling MythicMobs, Vault, PlaceholderAPI, WorldGuard, ItemsAdder, or Oraxen support; those integrations are only detected during plugin startup (`onEnable`).
 
 ## Related Pages
 

@@ -13,7 +13,7 @@ For each crop, the codex tracks:
 
 Undiscovered crops show as locked entries in the GUI. Discovering a brand-new crop for the first time grants a bonus (`farming.xp_sources.discover_new_crop`, default 50 XP).
 
-The codex is purely a tracking/collection feature — it doesn't grant gameplay bonuses on its own, though several [Achievements](achievements.md) require discovering a certain number of crops or reaching certain quality milestones.
+The codex is purely a tracking/collection feature: it doesn't grant gameplay bonuses on its own, though several [Achievements](achievements.md) require discovering a certain number of crops or reaching certain quality milestones.
 
 ## Related Pages
 

@@ -4,8 +4,8 @@
 
 * **Minecraft:** 1.21+ (Paper recommended; built against `api-version: "1.21"`)
 * **Java:** 21+ (matches Paper 1.21's own minimum; the plugin is compiled for Java 21)
-* **Storage:** SQLite — created automatically, no database server required. There is currently no MySQL/remote-database option.
-* **SwagAPI:** Required (`depend: [SwagAPI]`) — SwagFarming will not enable without it. It's the shared cross-plugin event bus that powers [Weather & Seasons](../core-features/weather-and-seasons.md) and the optional Discord prestige announcement.
+* **Storage:** SQLite (created automatically, no database server required). There is currently no MySQL/remote-database option.
+* **SwagAPI:** Required (`depend: [SwagAPI]`). SwagFarming will not enable without it. It's the shared cross-plugin event bus that powers [Weather & Seasons](../core-features/weather-and-seasons.md) and the optional Discord prestige announcement.
 
 ### Soft Dependencies (all optional)
 
@@ -13,17 +13,17 @@ SwagFarming declares these as `softdepend` in `plugin.yml`. None are required to
 
 | Plugin | What it enables |
 |--------|------------------|
-| **Vault** | Economy — buying seeds, selling crops, greenhouse/minion purchase costs, skill costs. Without it, purchases are effectively free and selling is disabled. |
+| **Vault** | Economy: buying seeds, selling crops, greenhouse/minion purchase costs, skill costs. Without it, purchases are effectively free and selling is disabled. |
 | **PlaceholderAPI** | `%swagfarming_*%` placeholders for level, XP, stats, and leaderboard positions. |
 | **WorldGuard** | Blocks planting/harvesting in regions where the player can't build. |
 | **MythicMobs** | Lets crop seeds and drops be MythicCrucible items instead of vanilla materials. |
-| **ItemsAdder** | Used by `FertilizerManager` to identify fertilizer items by namespaced ID when configured — see [Configuration](configuration.md#itemsadder--oraxen). Not used for seeds, watering cans, or sprinklers. |
+| **ItemsAdder** | Used by `FertilizerManager` to identify fertilizer items by namespaced ID when configured. See [Configuration](configuration.md#itemsadder--oraxen). Not used for seeds, watering cans, or sprinklers. |
 | **Oraxen** | Declared as a soft dependency, but not currently used at runtime anywhere in the plugin. |
-| **ExecutableItems** | Lets a custom EI-built tool (e.g. a hoe) auto-sell its harvests when its EI item ID is listed in `shop.autosell.executableitems_ids` — see [Shop](../core-features/shop.md#auto-sell). |
-| **SwagJobs** | Alternate leveling mode — routes farming XP into SwagJobs' FARMER job instead of SwagFarming's internal leveling. |
-| **FleaJobs** | Same idea as SwagJobs, for servers running FleaJobs instead. Not documented in the shipped `config.yml` comments — internal/unlisted option. |
+| **ExecutableItems** | Lets a custom EI-built tool (e.g. a hoe) auto-sell its harvests when its EI item ID is listed in `shop.autosell.executableitems_ids`. See [Shop](../core-features/shop.md#auto-sell). |
+| **SwagJobs** | Alternate leveling mode: routes farming XP into SwagJobs' FARMER job instead of SwagFarming's internal leveling. |
+| **FleaJobs** | Same idea as SwagJobs, for servers running FleaJobs instead. Not documented in the shipped `config.yml` comments: internal/unlisted option. |
 
-> `SwagAPI` is also required (`depend: [SwagAPI]` in `plugin.yml`) — not optional. SwagFarming won't start without it. SwagAPI is what carries the cross-plugin event bus that [Weather & Seasons](../core-features/weather-and-seasons.md) (via the separate, optional SwagWeather plugin) and the Discord prestige announcement (via the separate, optional DiscordUtils plugin) both ride on.
+> `SwagAPI` is also required (`depend: [SwagAPI]` in `plugin.yml`), not optional. SwagFarming won't start without it. SwagAPI is what carries the cross-plugin event bus that [Weather & Seasons](../core-features/weather-and-seasons.md) (via the separate, optional SwagWeather plugin) and the Discord prestige announcement (via the separate, optional DiscordUtils plugin) both ride on.
 
 ## Installing
 
@@ -39,7 +39,7 @@ Run in-game or from console:
 /farm help
 ```
 
-You should see the command list printed. If nothing happens, check your console log for a stack trace on startup — SwagFarming has no hard dependencies, so a failure to load almost always means a Java/API version mismatch.
+You should see the command list printed. If nothing happens, check your console log for a stack trace on startup: SwagFarming has no hard dependencies, so a failure to load almost always means a Java/API version mismatch.
 
 ## File Structure
 
@@ -53,13 +53,13 @@ plugins/SwagFarming/
 └── swagfarming.db       # SQLite database
 ```
 
-> **Note:** There is no `messages.yml`. Every player-facing message is hardcoded in the plugin's Java source and isn't currently editable via config — this is intentional, not a missing file. See [Roadmap & Known Limitations](../troubleshooting/roadmap.md).
+> **Note:** There is no `messages.yml`. Every player-facing message is hardcoded in the plugin's Java source and isn't currently editable via config: this is intentional, not a missing file. See [Roadmap & Known Limitations](../troubleshooting/roadmap.md).
 
 ## First-Time Setup
 
 ### 1. Set Up Economy (Optional but Recommended)
 
-Most of SwagFarming's economy — seed purchases, crop sales, greenhouse and minion costs, skill upgrades — runs through Vault:
+Most of SwagFarming's economy (seed purchases, crop sales, greenhouse and minion costs, skill upgrades) runs through Vault:
 
 1. Install Vault.
 2. Install an economy plugin (EssentialsX, CMI, etc.).
@@ -81,7 +81,7 @@ If Vault/an economy plugin is not installed, `economy.use_vault: true` in `confi
 3. Replace `SwagFarming.jar`.
 4. **Start the server.**
 
-`config.yml` has `database.auto_backup` and `database.backup_interval` keys, but neither is currently read anywhere in the plugin — there is no automatic backup scheduler. Back up `swagfarming.db` manually before updating.
+`config.yml` has `database.auto_backup` and `database.backup_interval` keys, but neither is currently read anywhere in the plugin: there is no automatic backup scheduler. Back up `swagfarming.db` manually before updating.
 
 ## Next Steps
 

@@ -1,6 +1,6 @@
 # 💎 Crop Quality & Rarity
 
-SwagFarming has two independent classification axes for crops: **Rarity** (a property of the crop itself) and **Quality** (rolled per-drop, at harvest time). Don't confuse them — they affect different things.
+SwagFarming has two independent classification axes for crops: **Rarity** (a property of the crop itself) and **Quality** (rolled per-drop, at harvest time). Don't confuse them: they affect different things.
 
 ## Rarity
 
@@ -8,7 +8,7 @@ Each crop is assigned one of six rarity tiers in `crops.yml`:
 
 `COMMON` → `UNCOMMON` → `RARE` → `EPIC` → `LEGENDARY` → `MYTHICAL`
 
-Rarity is a fixed, cosmetic/classification property of the crop — it scales the crop's plant/harvest XP (`farming.xp_sources.plant_crop.<RARITY>` and `harvest_crop.<RARITY>`) and is shown in shop/codex UI, filtering, and unlock gating. Rarity does **not** itself affect growth speed or drop odds — that's what Quality is for.
+Rarity is a fixed, cosmetic/classification property of the crop: it scales the crop's plant/harvest XP (`farming.xp_sources.plant_crop.<RARITY>` and `harvest_crop.<RARITY>`) and is shown in shop/codex UI, filtering, and unlock gating. Rarity does **not** itself affect growth speed or drop odds; that's what Quality is for.
 
 | Rarity | Plant XP | Harvest XP |
 |--------|----------|------------|
@@ -36,8 +36,8 @@ The base roll uses that drop's `quality_distribution` weights defined in `crops.
 
 Quality affects two things directly:
 
-* **Sell price** — `sell_values.<QUALITY>` from the crop, multiplied by `shop.quality_multipliers.<QUALITY>` (Regular ×1.0, Silver ×1.5, Gold ×2.0, Amethyst ×3.0).
-* **XP** — the primary drop's quality applies a multiplier from `farming.xp_sources.quality_bonus` (Silver ×1.2, Gold ×1.5, Amethyst ×2.0).
+* **Sell price**: `sell_values.<QUALITY>` from the crop, multiplied by `shop.quality_multipliers.<QUALITY>` (Regular ×1.0, Silver ×1.5, Gold ×2.0, Amethyst ×3.0).
+* **XP**: the primary drop's quality applies a multiplier from `farming.xp_sources.quality_bonus` (Silver ×1.2, Gold ×1.5, Amethyst ×2.0).
 
 Your [Crop Codex](../progression/crop-codex.md) tracks the best quality you've ever harvested per crop, and several [Achievements](../progression/achievements.md) require harvesting a minimum number of Gold/Amethyst-quality drops.
 

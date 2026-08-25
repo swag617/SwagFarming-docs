@@ -16,7 +16,7 @@ The shipped `achievements.yml` defines **20 achievements** across these categori
 * Money earned milestones
 * Farming level milestones (10, 50, 100)
 
-Progress is recalculated live whenever a relevant action happens — watering, harvesting, leveling up, building a greenhouse, or placing a minion. Completing an achievement grants its configured rewards (money, XP, skill points, and/or a physical item) once, and — if `achievements.announce_completion: true` (the default) — broadcasts the completion server-wide.
+Progress is recalculated live whenever a relevant action happens: watering, harvesting, leveling up, building a greenhouse, or placing a minion. Completing an achievement grants its configured rewards (money, XP, skill points, and/or a physical item) once, and, if `achievements.announce_completion: true` (the default), broadcasts the completion server-wide.
 
 ## Item Rewards
 

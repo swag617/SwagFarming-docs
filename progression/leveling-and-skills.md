@@ -14,9 +14,9 @@ With defaults `base_xp: 100` and `curve_exponent: 1.5`. Leveling up grants skill
 
 `farming.progression.jobs_mode` controls where your farming XP actually goes:
 
-* **`standalone`** (default) — SwagFarming's own internal level/XP system.
-* **`swagjobs`** — all farming XP is forwarded to SwagJobs' FARMER job instead; SwagFarming's own level doesn't advance from this XP (though `totalXp` is still tracked for stats).
-* **`fleajobs`** — same idea, forwarded to FleaJobs instead. This mode isn't mentioned in `config.yml`'s own comments and is intended for specific servers rather than general public use — mentioned here for completeness.
+* **`standalone`** (default): SwagFarming's own internal level/XP system.
+* **`swagjobs`**: all farming XP is forwarded to SwagJobs' FARMER job instead; SwagFarming's own level doesn't advance from this XP (though `totalXp` is still tracked for stats).
+* **`fleajobs`**: same idea, forwarded to FleaJobs instead. This mode isn't mentioned in `config.yml`'s own comments and is intended for specific servers rather than general public use; it's mentioned here for completeness.
 
 ## Skills
 
@@ -31,7 +31,7 @@ With defaults `base_xp: 100` and `curve_exponent: 1.5`. Leveling up grants skill
 | **XP Farmer** | 5 | Increases all farming XP gained (up to +50% at level 5) |
 | **Water Conservation** | 3 | Extends how long crops stay watered (up to +100% at level 3) |
 
-### Default Costs (Green Thumb / Botanist / Efficient Farmer / Master Merchant / XP Farmer — all identical)
+### Default Costs (Green Thumb / Botanist / Efficient Farmer / Master Merchant / XP Farmer, all identical)
 
 | Level | Skill Points | Money |
 |-------|--------------|-------|
@@ -49,7 +49,7 @@ With defaults `base_xp: 100` and `curve_exponent: 1.5`. Leveling up grants skill
 | 2 | 2 | $5,000 |
 | 3 | 3 | $15,000 |
 
-Skill levels genuinely affect gameplay math throughout the plugin — growth speed, harvest quality/quantity, sell price, XP, and watered duration all read your current skill levels directly.
+Skill levels genuinely affect gameplay math throughout the plugin: growth speed, harvest quality/quantity, sell price, XP, and watered duration all read your current skill levels directly.
 
 ## Prestige
 
@@ -60,9 +60,9 @@ Once a player has **maxed every one of the 6 skills above** and reached **100% c
   * **+2% growth speed** on every crop you plant.
   * **+2% sell price** on every crop you sell (manual sale or auto-sell).
   * **+0.02 additive quality boost** on every harvest roll (stacks with Green Thumb, fertilizer, and greenhouse quality bonuses).
-* Optionally announces the prestige to Discord — see [Configuration](../getting-started/configuration.md#discord) — if the separate DiscordUtils plugin is installed and configured with a matching webhook.
+* Optionally announces the prestige to Discord, if the separate DiscordUtils plugin is installed and configured with a matching webhook (see [Configuration](../getting-started/configuration.md#discord)).
 
-Prestige does **not** reset your level, XP, skills, or codex progress — it's a pure permanent bonus layered on top, not a "reset for a multiplier" prestige system.
+Prestige does **not** reset your level, XP, skills, or codex progress: it's a pure permanent bonus layered on top, not a "reset for a multiplier" prestige system.
 
 ## Related Pages
 
