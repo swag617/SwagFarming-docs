@@ -3,7 +3,7 @@
 ## Plugin Won't Load
 
 **Check:**
-1. Java version — SwagFarming targets Java 17+.
+1. Java version — SwagFarming is compiled for Java 21+ (matching Paper 1.21's own minimum).
 2. Server type — built against Paper's `api-version: "1.21"`; use Paper (or a compatible fork) on 1.21+.
 3. Console log for the actual startup exception — SwagFarming has no hard dependencies, so a load failure is almost always a version mismatch rather than a missing plugin.
 
@@ -27,15 +27,15 @@ Sprinklers have a finite water tank and **no in-game refill mechanic currently e
 
 ## Minion Lost Its Items
 
-Minion storage is not currently persisted to the database — items sitting in a minion's storage are lost if the server restarts. Withdraw items regularly, especially before planned restarts. See [Farming Minions](../core-features/farming-minions.md).
+Minion storage is persisted to the database (`farming_minions.storage_contents`), so this should no longer happen across a normal restart or reload — withdraw items via `/farm minions` as usual. If items still went missing, that points to an actual bug (e.g. the minion's chunk unloading mid-save) rather than expected behavior — report it with your server log.
 
-## Editing `messages.yml` Doesn't Change Anything
+## There's No `messages.yml`
 
-This is expected in the current build — no in-game message currently reads from `messages.yml`; all player-facing text is hardcoded in the plugin. This isn't a config error on your part. See [Roadmap & Known Limitations](roadmap.md).
+That's intentional, not a missing file — SwagFarming does not use a `messages.yml`. Every player-facing message is hardcoded in the plugin's Java source and can't currently be edited via config. See [Roadmap & Known Limitations](roadmap.md).
 
 ## Greenhouse Isn't Bypassing Biome Restrictions
 
-Tiers 2 and 3 are configured with `ignore_biome: true`, but this isn't currently wired into the growth calculation — greenhouses boost growth speed (and Tier 3 quality) but do not currently override the wrong-biome growth penalty. See [Greenhouses](../core-features/greenhouses.md).
+Tiers 2 and 3 are configured with `ignore_biome: true`, but this isn't currently wired into the growth calculation — greenhouses boost growth speed (and Tier 3 quality), and now genuinely suppress the *weather*/*season* penalties (see [Weather & Seasons](../core-features/weather-and-seasons.md)), but they still do not override the wrong-biome growth penalty. See [Greenhouses](../core-features/greenhouses.md).
 
 ## Still Stuck?
 

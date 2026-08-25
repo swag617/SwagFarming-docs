@@ -177,7 +177,7 @@ greenhouses:
     tier3_large:  { size: {width: 15, depth: 15, height: 9}, build_cost: 75000.0, unlock_level: 50, max_crops: 150, growth_multiplier: 1.50, quality_bonus: 0.10 }
 ```
 
-(Simplified for readability — see the full `effects` block per tier in your `config.yml`, including `ignore_biome` and `ignore_season` flags. **Note:** `ignore_biome`/`ignore_season` are configured but not currently consulted by the growth calculation — greenhouses boost growth speed and tier-3 quality, but do not currently bypass biome restrictions in practice. See [Greenhouses](../core-features/greenhouses.md).)
+(Simplified for readability — see the full `effects` block per tier in your `config.yml`, including `ignore_biome`, `ignore_season`, and `ignore_weather` flags. **Note:** `ignore_season` and `ignore_weather` are genuinely consulted by [Weather & Seasons](../core-features/weather-and-seasons.md); `ignore_biome` is configured but still **not** consulted by the growth calculation — greenhouses boost growth speed and tier-3 quality and suppress weather/season penalties, but do not currently bypass the wrong-biome growth penalty in practice. See [Greenhouses](../core-features/greenhouses.md).)
 
 ## Farming Minions
 
@@ -216,20 +216,29 @@ shop:
     enabled: true
     bonus_per_stack: 0.05
     max_bonus: 0.50
+  autosell:
+    executableitems_ids: []
 ```
 
-## Seasons (Not Implemented)
+`shop.autosell.executableitems_ids` is a list of **ExecutableItems** item IDs (built via EI's in-game item builder, e.g. a hoe with an "Auto-Harvester" ability). Any tool built from a listed EI item automatically routes its harvests through `AutoSellManager` instead of adding them to your inventory — no PDC tags or EI premium features required. Empty by default; nothing auto-sells until an admin opts an item in. There's also a native `autosell_enabled` PDC item flag that does the same thing, but nothing in the plugin currently grants it onto any tool — see [Shop](../core-features/shop.md#auto-sell).
+
+## Weather & Seasons
 
 ```yaml
-seasons:
-  enabled: false
-  mode: INTERNAL
-  internal_config:
-    season_length: 604800
-    current_season: SPRING
+weather:
+  enabled: true
+  growth_multipliers:
+    LIGHT_RAIN: 1.15
+    RAIN: 1.30
+    HEAVY_RAIN: 1.45
+    THUNDERSTORM: 1.60
+  storm_charged_chance_per_tick: 0.02
+  storm_charged_quality_bonus: 0.10
+  season_match_multiplier: 1.0
+  season_mismatch_multiplier: 0.5
 ```
 
-This entire block is dead configuration — there is no `SeasonManager` or any code path that reads current season or applies seasonal modifiers. Leave `enabled: false`; changing it will have no effect.
+This replaces the old `seasons` config block from earlier builds, which was dead configuration with no code behind it. `WeatherManager` now genuinely reads real rain/storm intensity (and, if the optional **SwagWeather** plugin is installed alongside the required **SwagAPI**, real in-game seasons) and applies the multipliers above to crop growth. Without SwagWeather, weather still works via a vanilla fallback (`isThundering()`/`hasStorm()`), but seasons are simply inactive. Full details on the [Weather & Seasons](../core-features/weather-and-seasons.md) page.
 
 ## Achievements & Leaderboards
 
@@ -264,6 +273,28 @@ skills:
   water_conservation: { max_level: 3, ... }
 ```
 
+## Prestige
+
+```yaml
+prestige:
+  enabled: true
+  bonus_per_level: 0.02
+  quality_bonus_per_level: 0.02
+  max_prestige: 10
+```
+
+Once a player has maxed every farming skill and reached 100% crop codex completion, `/farm prestige` lets them prestige for a small permanent bonus — `+2%` growth speed and sell price per level (`CalculationUtil#getPrestigeMultiplier`), plus `+0.02` additive quality boost per level, up to `max_prestige` (default 10) levels. See [Leveling & Skills](../progression/leveling-and-skills.md#prestige).
+
+## Discord
+
+```yaml
+discord:
+  enabled: true
+  webhook-name: "farming"
+```
+
+When a player prestiges, SwagFarming publishes a `discordutils:notify` event over SwagAPI's event bus with this webhook name. This only does anything if the separate **DiscordUtils** plugin is installed with a matching `webhooks.<webhook-name>` entry in *its own* `config.yml` — SwagFarming has no compile-time or reflection dependency on DiscordUtils itself, so nothing breaks if it's absent.
+
 ## Inspector Tool
 
 ```yaml
@@ -289,7 +320,14 @@ This flag is not actually read anywhere — MythicMobs integration is enabled pu
 
 ## ItemsAdder & Oraxen
 
-`config.yml` and `crops.yml` reference ItemsAdder/Oraxen item IDs extensively (e.g. `item: "itemsadder:speed_fertilizer_1"`). Both integration classes exist and would technically function, but **neither is currently invoked anywhere** in the plugin's managers or listeners. In practice, every item the plugin gives players is a vanilla `Material` with custom model data — the ItemsAdder/Oraxen `id`/`item` fields in config are just labels, not live resolution against those plugins. If you want custom textures today, map them via resource-pack custom model data, not ItemsAdder/Oraxen namespaced IDs.
+`config.yml` and `crops.yml` reference ItemsAdder/Oraxen item IDs extensively (e.g. `item: "itemsadder:speed_fertilizer_1"`). Current state, item type by item type:
+
+* **Fertilizers** — `FertilizerManager` genuinely resolves fertilizer items through ItemsAdder's namespaced ID (the `item:` field under `fertilizers.types.<id>`) when ItemsAdder is installed and that field is set, falling back to material + custom-model-data matching only for entries without an ItemsAdder id, or on servers without ItemsAdder.
+* **Watering cans & sprinklers** — still identified purely by material + custom model data (with a display-name fallback); the `id` field under `watering.watering_can_tiers` is a label only, not a live lookup.
+* **Seeds & harvest drops** — always vanilla `Material` + custom model data; not resolved through ItemsAdder.
+* **Oraxen** — the integration class exists and would technically function, but it's **never invoked anywhere** in the plugin's managers or listeners, for any item type.
+
+If you want custom textures for anything other than fertilizers today, map them via resource-pack custom model data rather than relying on ItemsAdder/Oraxen namespaced IDs.
 
 ## What Requires a Restart
 

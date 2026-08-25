@@ -51,6 +51,19 @@ With defaults `base_xp: 100` and `curve_exponent: 1.5`. Leveling up grants skill
 
 Skill levels genuinely affect gameplay math throughout the plugin — growth speed, harvest quality/quantity, sell price, XP, and watered duration all read your current skill levels directly.
 
+## Prestige
+
+Once a player has **maxed every one of the 6 skills above** and reached **100% crop codex completion**, `/farm prestige` becomes available. Prestiging:
+
+* Increments the player's prestige level (up to `prestige.max_prestige`, default 10).
+* Grants a small permanent bonus per level, config-driven (`prestige.bonus_per_level` / `prestige.quality_bonus_per_level`, both 0.02 by default):
+  * **+2% growth speed** on every crop you plant.
+  * **+2% sell price** on every crop you sell (manual sale or auto-sell).
+  * **+0.02 additive quality boost** on every harvest roll (stacks with Green Thumb, fertilizer, and greenhouse quality bonuses).
+* Optionally announces the prestige to Discord — see [Configuration](../getting-started/configuration.md#discord) — if the separate DiscordUtils plugin is installed and configured with a matching webhook.
+
+Prestige does **not** reset your level, XP, skills, or codex progress — it's a pure permanent bonus layered on top, not a "reset for a multiplier" prestige system.
+
 ## Related Pages
 
 * [Crop Quality & Rarity](../core-features/quality-and-rarity.md)

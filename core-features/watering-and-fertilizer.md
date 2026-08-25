@@ -38,6 +38,10 @@ By default (`fertilizers.stackable_effects: false`), fertilizers **do not stack*
 
 Fertilizing grants a small amount of XP (`farming.xp_sources.fertilize_crop`, default 2).
 
+### Fertilizer Identification & ItemsAdder
+
+Unlike watering cans, fertilizer identification genuinely checks **ItemsAdder** first: if ItemsAdder is installed and a fertilizer's `item:` field (an ItemsAdder namespaced ID) is set, that ID is matched directly — more stable than material/custom-model-data matching if an admin later re-textures the item. Fertilizer entries without an ItemsAdder id, or servers without ItemsAdder installed, fall back to the material + custom-model-data/display-name matching described above. This ItemsAdder path does **not** extend to watering cans or sprinklers — those remain material/CMD-only. See [Configuration](../getting-started/configuration.md#itemsadder--oraxen).
+
 ## Related Pages
 
 * [Planting & Growth](planting-and-growth.md)

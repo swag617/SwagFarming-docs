@@ -351,7 +351,7 @@
       <div class="hero-sub">Custom-crops farming plugin with real growth mechanics, quality-based harvests, and a full leveling &amp; skill progression loop.</div>
       <div class="hero-pills">
         <span class="hero-pill">Paper 1.21+</span>
-        <span class="hero-pill">Java 17</span>
+        <span class="hero-pill">Java 21</span>
         <span class="hero-pill">5 Custom Crops</span>
         <span class="hero-pill dev">Active Development</span>
       </div>
@@ -360,7 +360,7 @@
 
   <!-- DEV NOTICE -->
   <div class="notice">
-    <strong>Heads up:</strong> SwagFarming is still in active development. The core farming loop (planting, growth, watering, harvesting, quality, selling, leveling, skills) is fully playable, but a few configured systems — seasons, custom message text, minion storage persistence, ItemsAdder/Oraxen item resolution — aren't wired up yet. See the <a href="./index.html#/troubleshooting/roadmap">Roadmap &amp; Known Limitations</a> page for the full, honest list.
+    <strong>Heads up:</strong> SwagFarming is still in active development. The core farming loop (planting, growth, watering, harvesting, quality, selling, leveling, skills, prestige, reactive weather/seasons) is fully playable, but a few configured systems — greenhouse biome bypass, minion auto-fertilize/auto-water, Oraxen item resolution, and a live trigger for auto-sell — aren't wired up yet. See the <a href="./index.html#/troubleshooting/roadmap">Roadmap &amp; Known Limitations</a> page for the full, honest list.
   </div>
 
   <!-- CORE FEATURES -->
@@ -437,7 +437,14 @@
       <div class="card">
         <span class="card-icon">🤖</span>
         <div class="card-title">Farming Minions</div>
-        <div class="card-desc"><strong>3 tiers</strong> of automated ArmorStand minions that harvest mature crops for you. Storage doesn't persist across restarts yet.</div>
+        <div class="card-desc"><strong>3 tiers</strong> of automated ArmorStand minions that harvest mature crops for you, with storage that now persists across restarts.</div>
+      </div>
+    </a>
+    <a class="card-link" href="./index.html#/core-features/weather-and-seasons">
+      <div class="card">
+        <span class="card-icon">🌦️</span>
+        <div class="card-title">Weather &amp; Seasons</div>
+        <div class="card-desc">Real rain/storms genuinely speed up growth (with a chance of a permanent quality upgrade in a thunderstorm); seasons apply a bonus or penalty per crop when the companion SwagWeather plugin is installed.</div>
       </div>
     </a>
   </div>
@@ -448,8 +455,8 @@
     <a class="card-link" href="./index.html#/progression/leveling-and-skills">
       <div class="card">
         <span class="card-icon">🌳</span>
-        <div class="card-title">Levels &amp; Skills</div>
-        <div class="card-desc">A farming level/XP curve feeding <strong>6 upgradeable skills</strong> — quality, growth speed, drop yield, sell price, XP gain, and watered duration.</div>
+        <div class="card-title">Levels, Skills &amp; Prestige</div>
+        <div class="card-desc">A farming level/XP curve feeding <strong>6 upgradeable skills</strong> — quality, growth speed, drop yield, sell price, XP gain, and watered duration — plus a <strong>prestige</strong> system once every skill is maxed and the codex is 100% complete.</div>
       </div>
     </a>
     <a class="card-link" href="./index.html#/progression/crop-codex">
@@ -474,7 +481,7 @@
       <div class="compat-label">Compatibility</div>
       <div class="ver-chips">
         <span class="ver-chip">Paper 1.21+</span>
-        <span class="ver-chip">Java 17+</span>
+        <span class="ver-chip">Java 21+</span>
         <span class="ver-chip">SQLite storage</span>
         <span class="ver-chip">Vault (optional)</span>
       </div>

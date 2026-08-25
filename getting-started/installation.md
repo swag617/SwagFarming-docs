@@ -3,8 +3,9 @@
 ## Requirements
 
 * **Minecraft:** 1.21+ (Paper recommended; built against `api-version: "1.21"`)
-* **Java:** 17+
+* **Java:** 21+ (matches Paper 1.21's own minimum; the plugin is compiled for Java 21)
 * **Storage:** SQLite — created automatically, no database server required. There is currently no MySQL/remote-database option.
+* **SwagAPI:** Required (`depend: [SwagAPI]`) — SwagFarming will not enable without it. It's the shared cross-plugin event bus that powers [Weather & Seasons](../core-features/weather-and-seasons.md) and the optional Discord prestige announcement.
 
 ### Soft Dependencies (all optional)
 
@@ -16,10 +17,13 @@ SwagFarming declares these as `softdepend` in `plugin.yml`. None are required to
 | **PlaceholderAPI** | `%swagfarming_*%` placeholders for level, XP, stats, and leaderboard positions. |
 | **WorldGuard** | Blocks planting/harvesting in regions where the player can't build. |
 | **MythicMobs** | Lets crop seeds and drops be MythicCrucible items instead of vanilla materials. |
-| **ItemsAdder** | Declared as a soft dependency, but not currently used at runtime — see [Configuration](configuration.md#itemsadder--oraxen). |
-| **Oraxen** | Same as ItemsAdder — declared, not currently used at runtime. |
+| **ItemsAdder** | Used by `FertilizerManager` to identify fertilizer items by namespaced ID when configured — see [Configuration](configuration.md#itemsadder--oraxen). Not used for seeds, watering cans, or sprinklers. |
+| **Oraxen** | Declared as a soft dependency, but not currently used at runtime anywhere in the plugin. |
+| **ExecutableItems** | Lets a custom EI-built tool (e.g. a hoe) auto-sell its harvests when its EI item ID is listed in `shop.autosell.executableitems_ids` — see [Shop](../core-features/shop.md#auto-sell). |
 | **SwagJobs** | Alternate leveling mode — routes farming XP into SwagJobs' FARMER job instead of SwagFarming's internal leveling. |
 | **FleaJobs** | Same idea as SwagJobs, for servers running FleaJobs instead. Not documented in the shipped `config.yml` comments — internal/unlisted option. |
+
+> `SwagAPI` is also required (`depend: [SwagAPI]` in `plugin.yml`) — not optional. SwagFarming won't start without it. SwagAPI is what carries the cross-plugin event bus that [Weather & Seasons](../core-features/weather-and-seasons.md) (via the separate, optional SwagWeather plugin) and the Discord prestige announcement (via the separate, optional DiscordUtils plugin) both ride on.
 
 ## Installing
 
@@ -46,11 +50,10 @@ plugins/SwagFarming/
 ├── config.yml           # Main configuration
 ├── crops.yml            # Custom crop definitions
 ├── achievements.yml     # Achievement definitions
-├── messages.yml         # Message text (currently not wired up — see note below)
 └── swagfarming.db       # SQLite database
 ```
 
-> **Note:** `messages.yml` is generated and loaded by the plugin, but as of this version no in-game message actually reads from it — every player-facing message is hardcoded in the plugin's Java source. Editing this file currently has no visible effect. See [Roadmap & Known Limitations](../troubleshooting/roadmap.md).
+> **Note:** There is no `messages.yml`. Every player-facing message is hardcoded in the plugin's Java source and isn't currently editable via config — this is intentional, not a missing file. See [Roadmap & Known Limitations](../troubleshooting/roadmap.md).
 
 ## First-Time Setup
 

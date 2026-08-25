@@ -11,6 +11,7 @@ A crop definition includes:
 * `growth_stages` / `base_growth_time` / `stage_blocks` — how many stages the crop passes through, the base time (seconds) to fully grow, and which block represents each stage.
 * `farmland_required` — the block type the seed must be planted on (e.g. `FARMLAND`, or `SOUL_SAND` for Fire Corn).
 * `requirements` — `light_level` range, `water_proximity`, and a `biomes` list.
+* `seasons` — an optional list (e.g. `[SPRING, SUMMER]`) of seasons the crop grows normally in, consumed by [Weather & Seasons](weather-and-seasons.md). Omit for a season-agnostic crop.
 * `growth_modifiers` — multipliers for `optimal_biome`, `watered`, `fertilized`, `wrong_biome`, `low_light`.
 * `harvest` — `drops`, `rare_drops`, `xp_reward`, `money_reward`, `break_stem`, `require_mature`.
 * `sell_values` — price per quality tier.
@@ -36,7 +37,9 @@ Growth speed is the product of several multiplicative modifiers (all applied tog
 * Light level — `low_light` penalty if below the crop's minimum.
 * Watered state — the crop's `growth_modifiers.watered` value (see [Watering & Fertilizer](watering-and-fertilizer.md) — this is usually a bonus, but some crops define it as a penalty).
 * Active fertilizer's `growth_speed` effect, if any.
-* The **Botanist** skill's growth-speed bonus.
+* The **Botanist** skill's growth-speed bonus, plus a small permanent bonus from [crop prestige](../progression/leveling-and-skills.md#prestige).
+* **Companion planting synergy** — `crops.yml`'s `synergy_pairs` block declares bonus/penalty multipliers for specific crop pairs (e.g. Golden Wheat next to Ice Berry is a genuine +15% bonus; Fire Corn next to Ice Berry is a −15% penalty). Declaring a pair once applies in both directions. The growth tick scans the 4 orthogonally-adjacent blocks for a different planted crop and multiplies in any matching pair's bonus.
+* Real-world weather and (if the SwagWeather plugin is installed) the current season — see [Weather & Seasons](weather-and-seasons.md) for the full mechanic, including the storm-charged quality roll during thunderstorms.
 * The active greenhouse's `growth_multiplier`, if the crop is inside one.
 
 When accumulated growth time crosses a stage threshold, the crop's world block is swapped to the next `stage_blocks` entry.
@@ -60,4 +63,5 @@ Break a mature crop block to harvest it. On harvest, the plugin:
 
 * [Crop Quality & Rarity](quality-and-rarity.md)
 * [Watering & Fertilizer](watering-and-fertilizer.md)
+* [Weather & Seasons](weather-and-seasons.md)
 * [Greenhouses](greenhouses.md)

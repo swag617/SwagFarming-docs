@@ -16,9 +16,13 @@ Only Tier 3 grants a quality bonus — Tiers 1 and 2 only affect growth speed.
 
 Open `/farm greenhouse` to build a greenhouse at your current location (cost + level-gated, paid through Vault), toggle an existing greenhouse active/inactive, or destroy one. Effects apply automatically to any crop planted inside a greenhouse's region — there's no separate "enter" action.
 
+## Weather & Season Bypass
+
+Each greenhouse tier's config also defines `ignore_weather` and `ignore_season` flags. Both are genuinely wired up: a greenhouse configured with `ignore_weather: true` suppresses the passive-rain growth bonus and storm-charged quality rolls, and `ignore_season: true` suppresses the season-mismatch growth penalty, for any crop planted inside it. See [Weather & Seasons](weather-and-seasons.md) for how those effects work outside a greenhouse.
+
 ## Known Limitation: Biome Bypass Doesn't Work Yet
 
-Each greenhouse tier's config defines `ignore_biome` and `ignore_season` flags (Tiers 2 and 3 set `ignore_biome: true`), implying that a greenhouse should let you grow crops outside their natural biome without the "wrong biome" growth penalty. **In the current build, this isn't actually wired up** — the growth calculation applies the crop's `wrong_biome` penalty unconditionally, regardless of whether you're inside a greenhouse configured to ignore it. Greenhouses genuinely boost growth speed (and Tier 3 quality), but they do not currently override biome restrictions. This is worth knowing before you build a greenhouse specifically to grow an out-of-biome crop.
+Each greenhouse tier's config also defines an `ignore_biome` flag (Tiers 2 and 3 set it `true`), implying that a greenhouse should let you grow crops outside their natural biome without the "wrong biome" growth penalty. **In the current build, this isn't actually wired up** — the growth calculation applies the crop's `wrong_biome` penalty unconditionally, regardless of whether you're inside a greenhouse configured to ignore it. Greenhouses genuinely boost growth speed, suppress weather/season penalties (see above), and boost Tier 3 quality, but they do not currently override biome restrictions. This is worth knowing before you build a greenhouse specifically to grow an out-of-biome crop.
 
 ## Performance Note
 
@@ -27,5 +31,6 @@ Greenhouse effect lookups (checking whether a given crop location is inside any 
 ## Related Pages
 
 * [Planting & Growth](planting-and-growth.md)
+* [Weather & Seasons](weather-and-seasons.md)
 * [Farming Minions](farming-minions.md)
 * [Roadmap & Known Limitations](../troubleshooting/roadmap.md)

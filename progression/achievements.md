@@ -16,11 +16,11 @@ The shipped `achievements.yml` defines **20 achievements** across these categori
 * Money earned milestones
 * Farming level milestones (10, 50, 100)
 
-Progress is recalculated live whenever a relevant action happens — watering, harvesting, leveling up, building a greenhouse, or placing a minion. Completing an achievement grants its configured rewards (money, XP, and/or skill points) once, and — if `achievements.announce_completion: true` (the default) — broadcasts the completion server-wide.
+Progress is recalculated live whenever a relevant action happens — watering, harvesting, leveling up, building a greenhouse, or placing a minion. Completing an achievement grants its configured rewards (money, XP, skill points, and/or a physical item) once, and — if `achievements.announce_completion: true` (the default) — broadcasts the completion server-wide.
 
-## Known Limitation: Item Rewards Don't Work
+## Item Rewards
 
-`achievements.yml` supports a `rewards.item` field for granting a physical item on completion, and the achievement model parses it correctly. However, **the reward-granting code never actually gives out the item** — only money, XP, and skill-point rewards are applied. None of the 20 default achievements configure an item reward, so this doesn't currently affect the shipped experience, but it's worth knowing if you add a custom achievement with an item reward — it won't be delivered.
+`achievements.yml` supports an optional `rewards.item` field (format `MATERIAL` or `MATERIAL:AMOUNT`, e.g. `DIAMOND:5`) for granting a physical item on completion, in addition to money/XP/skill points. It's genuinely delivered to the player's inventory (overflow drops on the ground if their inventory is full). None of the 20 default achievements configure an item reward, but a custom one added to `achievements.yml` will work.
 
 ## Related Pages
 

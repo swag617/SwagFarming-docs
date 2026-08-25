@@ -22,7 +22,8 @@ Manage minions via `/farm minions`: activate/pause, withdraw all stored items, o
 
 * **Minion harvests are simplified compared to manual harvesting.** A minion always harvests only the *first* configured drop entry for a crop — it ignores rare drops, drop quantity ranges, and quality rolls. It also doesn't grant money, XP, codex updates, or trigger achievement checks the way a manual harvest does. Minions are a convenience for bulk collection, not a 1:1 replacement for harvesting yourself.
 * **`auto_fertilize` and `auto_water` don't do anything yet.** Tiers 2 and 3 define these flags (with a `fertilizer_chance`) in `config.yml`, implying minions should periodically fertilize or water crops in their radius — but no code currently reads or acts on these settings. Minions only harvest; they never fertilize or water.
-* **Minion storage isn't saved.** Items sitting in a minion's storage inventory are not persisted to the database — if the server restarts while a minion is holding items, those items are lost. Withdraw regularly, especially before a restart.
+
+Minion storage **is** persisted to the database (`farming_minions.storage_contents`) and restored on the next startup, so items sitting in a minion's storage survive a server restart — this used to not be the case in earlier builds, but it's fixed now.
 
 ## Related Pages
 

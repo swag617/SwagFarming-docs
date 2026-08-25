@@ -13,6 +13,7 @@ All SwagFarming permission nodes, verbatim from `plugin.yml`.
 | `swagfarming.skills` | `true` | Access the skills menu (`/farm skills`) |
 | `swagfarming.greenhouse` | `true` | Use greenhouses (`/farm greenhouse`) |
 | `swagfarming.minion` | `true` | Use farming minions (`/farm minions`) |
+| `swagfarming.sprinkler` | `true` | Place sprinklers |
 | `swagfarming.bypass.restrictions` | `op` | Bypass crop planting restrictions (level gates, farmland requirements) |
 
 ## Default Values
@@ -22,7 +23,7 @@ All SwagFarming permission nodes, verbatim from `plugin.yml`.
 
 ## Notes
 
-* There is no dedicated permission node for `/farm leaderboard` or `/farm achievements` — both are gated only by the base `swagfarming.use` permission, plus their own feature-enabled config flag (`leaderboards.enabled` / `achievements.enabled`).
+* There is no dedicated permission node for `/farm leaderboard`, `/farm achievements`, or `/farm prestige` — all three are gated only by the base `swagfarming.use` permission, plus their own feature-enabled config flag (`leaderboards.enabled` / `achievements.enabled` / `prestige.enabled`).
 * `/farm stats` requires no permission beyond `swagfarming.use`.
 * `swagfarming.bypass.restrictions` only bypasses the *level gate* and *farmland-type* check on planting — it doesn't bypass WorldGuard region protection.
 

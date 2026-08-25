@@ -11,6 +11,7 @@
   * [Sprinklers](core-features/sprinklers.md)
   * [Greenhouses](core-features/greenhouses.md)
   * [Farming Minions](core-features/farming-minions.md)
+  * [Weather & Seasons](core-features/weather-and-seasons.md)
   * [Shop](core-features/shop.md)
 
 * Progression
